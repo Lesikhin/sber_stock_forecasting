@@ -1,0 +1,80 @@
+# filepath: .github/workflows/ci.yml
+name: CI/CD Pipeline
+
+on:
+  push:
+    branches: [ main, develop ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  lint-and-test:
+    name: Lint and Test
+    runs-on: ubuntu-latest
+    
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v3
+    
+    - name: Set up Python
+      uses: actions/setup-python@v4
+      with:
+        python-version: '3.10'
+        cache: 'pip'
+    
+    - name: Install dependencies
+      run: |
+        python -m pip install --upgrade pip
+        pip install -r requirements.txt
+    
+    - name: Lint with Ruff
+      run: |
+        ruff check src/ tests/ ui/
+      continue-on-error: true
+    
+    - name: Check formatting with Black
+      run: |
+        black --check src/ tests/ ui/
+      continue-on-error: true
+    
+    - name: Generate mock data
+      run: |
+        python src/data/make_dataset.py
+    
+    - name: Preprocess data
+      run: |
+        python src/data/preprocess.py
+    
+    - name: Train model
+      run: |
+        python src/models/train.py
+    
+    - name: Run tests
+      run: |
+        pytest tests/ -v --cov=src --cov-report=xml
+    
+    - name: Upload coverage
+      uses: codecov/codecov-action@v3
+      with:
+        file: ./coverage.xml
+      continue-on-error: true
+
+  docker-build:
+    name: Build Docker Images
+    runs-on: ubuntu-latest
+    needs: lint-and-test
+    
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v3
+    
+    - name: Set up Docker Buildx
+      uses: docker/setup-buildx-action@v2
+    
+    - name: Build API image
+      run: |
+        docker build -t cian-ml-api:${{ github.sha }} .
+    
+    - name: Test Docker image
+      run: |
+        docker run --rm cian-ml-api:${{ github.sha }} python -c "import src; print('Import successful')"

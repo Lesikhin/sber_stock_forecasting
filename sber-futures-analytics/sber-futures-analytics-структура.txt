@@ -1,0 +1,42 @@
+sber-futures-analytics/
+│
+├── README.md
+├── requirements.txt
+├── .gitignore
+├── .env.example              # шаблон переменных окружения (без реальных ключей)
+├── config/
+│   ├── __init__.py
+│   └── settings.yaml         # тикер, интервалы, параметры стратегии
+│
+├── src/
+│   ├── __init__.py
+│   ├── config_loader.py      # чтение settings.yaml + .env
+│   ├── data/
+│   │   ├── __init__.py
+│   │   ├── moex_loader.py     # загрузка исторических свечей с MOEX ISS
+│   │   └── storage.py         # сохранение/чтение из Parquet/SQLite
+│   ├── clusters/
+│   │   ├── __init__.py
+│   │   └── builder.py         # сборка 5-минутных кластеров с 07:00
+│   ├── analytics/
+│   │   ├── __init__.py
+│   │   ├── indicators.py      # ATR, VWAP, дельта, Donchian, CVD
+│   │   └── channels.py        # дневные/недельные каналы
+│   ├── strategy/
+│   │   ├── __init__.py
+│   │   └── recommender.py     # генерация сигналов Long/Short
+│   ├── ai/
+│   │   ├── __init__.py
+│   │   └── yandex_gpt.py      # обёртка YandexGPT (ключ из окружения)
+│   └── ui/
+│       ├── __init__.py
+│       └── app.py             # окно с сигналами и графиком
+│
+├── data/                      # локальные данные (в .gitignore)
+│   └── .gitkeep
+│
+├── tests/
+│   ├── __init__.py
+│   └── test_moex_loader.py
+│
+└── main.py                    # точка входа

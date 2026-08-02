@@ -1,0 +1,74 @@
+# filepath: .gitignore
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Virtual environments
+venv/
+env/
+ENV/
+.venv
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Jupyter Notebook
+.ipynb_checkpoints
+
+# Data files (не коммитим большие файлы)
+data/raw/*.csv
+data/raw/*.json
+data/raw/*.html
+data/processed/*.csv
+
+# Models (слишком большие для GitHub)
+models/*.cbm
+models/*.pkl
+models/*.joblib
+
+# Reports (генерируются автоматически)
+reports/*.png
+reports/*.html
+reports/shap_values.npy
+
+# Logs
+*.log
+logs/
+
+# Environment variables
+.env
+.env.local
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Docker
+.dockerignore
+
+# Temporary files
+*.tmp
+*.bak
+*.cache

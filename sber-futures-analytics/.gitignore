@@ -1,0 +1,20 @@
+# Секреты и окружение
+.env
+*.env
+!.env.example
+# Данные
+data/*
+!data/.gitkeep
+*.parquet
+*.sqlite
+*.db
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+# IDE
+.idea/
+.vscode/
+.DS_Store

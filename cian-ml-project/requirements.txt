@@ -1,0 +1,36 @@
+# filepath: requirements.txt
+# Основные зависимости
+pandas==2.1.4
+numpy==1.26.2
+scikit-learn==1.3.2
+catboost==1.2.2
+shap==0.44.0
+joblib==1.3.2
+
+# Парсинг данных
+httpx==0.25.2
+beautifulsoup4==4.12.2
+lxml==4.9.4
+faker==22.0.0
+
+# Web Backend
+fastapi==0.108.0
+uvicorn[standard]==0.25.0
+pydantic==2.5.3
+
+# Web Frontend
+streamlit==1.29.0
+plotly==5.18.0
+requests==2.31.0
+
+# Тестирование
+pytest==7.4.3
+pytest-cov==4.1.0
+
+# Линтеры и форматирование
+black==23.12.1
+ruff==0.1.9
+isort==5.13.2
+
+# Опционально (для парсинга с JS)
+# playwright==1.40.0

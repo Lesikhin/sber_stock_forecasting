@@ -1,0 +1,27 @@
+# Настройки инструмента и стратегии.
+# Для перехода на другой инструмент поменять ticker и market.
+instrument:
+  ticker: "SBERF"          # код фьючерса на MOEX (например, GAZR, ROSN, SBRF)
+  engine: "futures"       # тип движка ISS
+  market: "forts"         # рынок
+  board: "RFUD"           # режим торгов срочного рынка
+data:
+  history_start: "2022-01-01"   # с какой даты грузим историю
+  candles_interval: 60           # минутный интервал основных свечей
+  daily_interval: 24            # дневные свечи (код ISS)
+  weekly_interval: 7            # недельные свечи
+  storage_path: "data"          # каталог для локального хранения
+session:
+  start_time: "07:00"           # старт торгов, с него начинаем кластеры
+  cluster_minutes: 5            # длительность одного кластера
+strategy:
+  atr_period: 14
+  atr_sl_multiplier: 0.5        # множитель ATR для стоп-лосса
+  risk_reward: 2.0              # соотношение прибыль/риск
+  volume_spike_factor: 1.5      # во сколько раз объём выше среднего = всплеск
+  channel_atr_mult: 1.5         # ширина дневного канала в ATR
+  donchian_period: 20
+ai:
+  enabled: true
+  model_uri: "gpt://{folder_id}/yandexgpt-lite"
+  temperature: 0.3
